@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library | Sistem Informasi Perpustakaan</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fb;--white:#fff;--green:#15803d;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:24px 16px;flex-shrink:0}.brand{font-size:20px;font-weight:800;margin:4px 10px 6px}.brand small{display:block;color:#b8c5dc;font-size:11px;font-weight:500;letter-spacing:1.5px}.nav{margin-top:30px}.nav button{width:100%;border:0;background:transparent;color:#d5deed;text-align:left;padding:12px 14px;border-radius:10px;margin:3px 0;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#263b60;color:white}.main{flex:1;min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.topbar strong{font-size:15px}.user{color:var(--muted);font-size:13px}.content{padding:28px 30px;max-width:1400px;margin:auto}.page-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}.page-title h1{font-size:25px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 2px 8px #17203308}.stat label{color:var(--muted);font-size:13px}.stat b{display:block;font-size:29px;margin-top:8px}.stat span{font-size:12px;color:var(--blue)}.panel h3{margin:0 0 15px;font-size:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid #d9e0eb;border-radius:9px;padding:10px 12px;font:inherit;background:white;min-width:0}.toolbar input{flex:1;min-width:190px}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer;background:var(--blue);color:white}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#eaf0fb;color:#24416f}.btn.danger{background:#fee2e2;color:#991b1b}.btn.small{padding:6px 10px;font-size:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#fbfcfe}td strong{font-size:13px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;background:#dbeafe;color:#1d4ed8}.pill.green{background:#dcfce7;color:#166534}.pill.orange{background:#ffedd5;color:#9a3412}.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:15px}.book{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}.cover{height:115px;border-radius:9px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);display:grid;place-items:center;font-size:42px;margin-bottom:12px}.book h4{margin:0 0 4px}.book p{margin:3px 0;color:var(--muted);font-size:12px}.book .btn{margin-top:10px;width:100%}.empty{text-align:center;color:var(--muted);padding:28px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#0f172a88;display:grid;place-items:center;padding:18px;z-index:5}.modal-box{background:white;border-radius:16px;padding:22px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h3{margin:0}.close{border:0;background:#eef2f7;border-radius:8px;padding:6px 10px;cursor:pointer}.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:13px;font-weight:650}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:70px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e40af;font-size:13px;margin-bottom:16px}
+@media(max-width:850px){.sidebar{width:195px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:22px 18px}.topbar{padding:0 18px}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:14px}.brand{margin:0 4px}.nav{display:flex;overflow:auto;margin-top:12px;gap:5px}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px 11px}.topbar{height:56px}.content{padding:18px 13px}.stats{gap:9px}.stat{padding:14px}.stat b{font-size:24px}.page-title h1{font-size:21px}.user{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">📚 DIGITAL LIBRARY<small>SISTEM INFORMASI PERPUSTAKAAN</small></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+  <button data-page="books">▤ &nbsp; Data Buku</button>
+  <button data-page="members">♙ &nbsp; Data Anggota</button>
+  <button data-page="loans">⇄ &nbsp; Peminjaman</button>
+  <button data-page="history">◷ &nbsp; Riwayat</button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="topbar"><strong id="topTitle">Dashboard</strong><span class="user">Admin Perpustakaan</span></header>
+ <section class="content">
+  <div id="dashboard" class="page">
+   <div class="page-title"><div><h1>Dashboard</h1><div class="muted">Ringkasan aktivitas perpustakaan digital</div></div></div>
+   <div class="stats">
+    <div class="stat"><label>Total Koleksi Buku</label><b id="statBooks">0</b><span>Judul terdaftar</span></div>
+    <div class="stat"><label>Total Anggota</label><b id="statMembers">0</b><span>Anggota terdaftar</span></div>
+    <div class="stat"><label>Sedang Dipinjam</label><b id="statLoans">0</b><span>Transaksi aktif</span></div>
+    <div class="stat"><label>Total Transaksi</label><b id="statTransactions">0</b><span>Seluruh peminjaman</span></div>
+   </div>
+   <div class="panel"><h3>Transaksi Terbaru</h3><div id="recentTable"></div></div>
+  </div>
+  <div id="books" class="page hidden">
+   <div class="page-title"><div><h1>Data Buku</h1><div class="muted">Kelola koleksi buku perpustakaan</div></div><button class="btn" onclick="openBook()">＋ Tambah Buku</button></div>
+   <div class="panel"><div class="toolbar"><input id="bookSearch" placeholder="Cari judul, penulis, atau ISBN..." oninput="renderBooks()"><select id="categoryFilter" onchange="renderBooks()"><option value="">Semua kategori</option></select></div><div id="bookTable"></div></div>
+  </div>
+  <div id="members" class="page hidden">
+   <div class="page-title"><div><h1>Data Anggota</h1><div class="muted">Kelola identitas anggota perpustakaan</div></div><button class="btn" onclick="openMember()">＋ Tambah Anggota</button></div>
+   <div class="panel"><div class="toolbar"><input id="memberSearch" placeholder="Cari nama atau ID anggota..." oninput="renderMembers()"></div><div id="memberTable"></div></div>
+  </div>
+  <div id="loans" class="page hidden">
+   <div class="page-title"><div><h1>Peminjaman Buku</h1><div class="muted">Catat peminjaman dan pengembalian</div></div><button class="btn" onclick="openLoan()">＋ Peminjaman Baru</button></div>
+   <div class="panel"><div id="loanTable"></div></div>
+  </div>
+  <div id="history" class="page hidden">
+   <div class="page-title"><div><h1>Riwayat Transaksi</h1><div class="muted">Daftar seluruh transaksi peminjaman</div></div></div>
+   <div class="panel"><div id="historyTable"></div></div>
+  </div>
+  <p class="muted" style="text-align:center;margin:24px 0 4px">Digital Library · Proyek UAS Sistem Informasi</p>
+ </section>
+</main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Form</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const KEY='digitalLibraryUAS_v1';
+const initial={books:[
+{id:1,isbn:'9786020324784',title:'Laskar Pelangi',author:'Andrea Hirata',category:'Novel',year:'2005',stock:5},
+{id:2,isbn:'9789793062792',title:'Bumi',author:'Tere Liye',category:'Novel',year:'2014',stock:4},
+{id:3,isbn:'9786028519443',title:'Pemrograman Web Dasar',author:'Abdul Kadir',category:'Teknologi',year:'2020',stock:3},
+{id:4,isbn:'9789797697168',title:'Pengantar Sistem Informasi',author:'Yakub',category:'Pendidikan',year:'2012',stock:6}
+],members:[
+{id:1,name:'Andi Saputra',identity:'MHS001',phone:'081234567890',email:'andi@email.com'},
+{id:2,name:'Siti Aminah',identity:'MHS002',phone:'081298765432',email:'siti@email.com'}
+],loans:[]};
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||initial}catch(e){db=initial}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateNow(){return new Date().toLocaleDateString('id-ID')}
+function nextId(arr){return Math.max(0,...arr.map(x=>x.id))+1}
+function page(name){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('topTitle').textContent=({dashboard:'Dashboard',books:'Data Buku',members:'Data Anggota',loans:'Peminjaman',history:'Riwayat Transaksi'})[name]}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function table(headers,rows){if(!rows.length)return '<div class="empty">Belum ada data untuk ditampilkan.</div>';return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function renderDashboard(){
+document.getElementById('statBooks').textContent=db.books.reduce((a,b)=>a+Number(b.stock),0);
+document.getElementById('statMembers').textContent=db.members.length;
+document.getElementById('statLoans').textContent=db.loans.filter(x=>x.status==='Dipinjam').length;
+document.getElementById('statTransactions').textContent=db.loans.length;
+let rows=db.loans.slice().reverse().slice(0,5).map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.memberName)}</td><td>${esc(l.bookTitle)}</td><td><span class="pill ${l.status==='Dikembalikan'?'green':'orange'}">${l.status}</span></td></tr>`);
+document.getElementById('recentTable').innerHTML=table(['Tanggal','Anggota','Buku','Status'],rows)
+}
+function renderBooks(){
+let q=(document.getElementById('bookSearch')?.value||'').toLowerCase(),cat=document.getElementById('categoryFilter')?.value||'';
+let cats=[...new Set(db.books.map(b=>b.category))];let sel=document.getElementById('categoryFilter'),old=sel.value;sel.innerHTML='<option value="">Semua kategori</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');sel.value=cats.includes(old)?old:'';
+let list=db.books.filter(b=>(!q||[b.title,b.author,b.isbn].join(' ').toLowerCase().includes(q))&&(!cat||b.category===cat));
+document.getElementById('bookTable').innerHTML=table(['ISBN','Judul Buku','Penulis','Kategori','Tahun','Stok','Aksi'],list.map(b=>`<tr><td>${esc(b.isbn)}</td><td><strong>${esc(b.title)}</strong></td><td>${esc(b.author)}</td><td>${esc(b.category)}</td><td>${esc(b.year)}</td><td>${b.stock}</td><td><button class="btn secondary small" onclick="openBook(${b.id})">Edit</button> <button class="btn danger small" onclick="deleteBook(${b.id})">Hapus</button></td></tr>`))
+}
+function renderMembers(){let q=(document.getElementById('memberSearch')?.value||'').toLowerCase();let list=db.members.filter(m=>[m.name,m.identity,m.phone].join(' ').toLowerCase().includes(q));document.getElementById('memberTable').innerHTML=table(['ID Anggota','Nama','No. HP','Email','Aksi'],list.map(m=>`<tr><td>${esc(m.identity)}</td><td><strong>${esc(m.name)}</strong></td><td>${esc(m.phone)}</td><td>${esc(m.email)}</td><td><button class="btn secondary small" onclick="openMember(${m.id})">Edit</button> <button class="btn danger small" onclick="deleteMember(${m.id})">Hapus</button></td></tr>`))}
+function loanRows(data){return data.map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.memberName)}</td><td>${esc(l.bookTitle)}</td><td>${esc(l.due)}</td><td><span class="pill ${l.status==='Dikembalikan'?'green':'orange'}">${l.status}</span></td><td>${l.status==='Dipinjam'?`<button class="btn small" onclick="returnBook(${l.id})">Kembalikan</button>`:'-'}</td></tr>`)}
+function renderLoans(){document.getElementById('loanTable').innerHTML=table(['Tgl Pinjam','Anggota','Buku','Batas Kembali','Status','Aksi'],loanRows(db.loans.filter(l=>l.status==='Dipinjam')));document.getElementById('historyTable').innerHTML=table(['Tgl Pinjam','Anggota','Buku','Batas Kembali','Status','Aksi'],loanRows(db.loans))}
+function renderAll(){renderDashboard();renderBooks();renderMembers();renderLoans()}
+function showModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function openBook(id){let b=db.books.find(x=>x.id===id)||{isbn:'',title:'',author:'',category:'Umum',year:new Date().getFullYear(),stock:1};showModal(id?'Edit Buku':'Tambah Buku',`<form onsubmit="saveBook(event,${id||0})"><div class="field"><label>ISBN</label><input name="isbn" value="${esc(b.isbn)}" required></div><div class="field"><label>Judul Buku</label><input name="title" value="${esc(b.title)}" required></div><div class="field"><label>Penulis</label><input name="author" value="${esc(b.author)}" required></div><div class="field"><label>Kategori</label><select name="category">${['Umum','Novel','Teknologi','Pendidikan','Sejarah','Agama','Sains'].map(c=>`<option ${b.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Tahun Terbit</label><input name="year" type="number" value="${esc(b.year)}" required></div><div class="field"><label>Jumlah Stok</label><input name="stock" type="number" min="0" value="${b.stock}" required></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button class="btn">Simpan</button></div></form>`)}
+function saveBook(e,id){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));f.stock=Number(f.stock);if(id)Object.assign(db.books.find(x=>x.id===id),f);else db.books.push({id:nextId(db.books),...f});closeModal();save()}
+function deleteBook(id){if(db.loans.some(l=>l.bookId===id&&l.status==='Dipinjam'))return alert('Buku sedang dipinjam dan tidak dapat dihapus.');if(confirm('Hapus data buku ini?')){db.books=db.books.filter(x=>x.id!==id);save()}}
+function openMember(id){let m=db.members.find(x=>x.id===id)||{name:'',identity:'',phone:'',email:''};showModal(id?'Edit Anggota':'Tambah Anggota',`<form onsubmit="saveMember(event,${id||0})"><div class="field"><label>Nama Lengkap</label><input name="name" value="${esc(m.name)}" required></div><div class="field"><label>ID Anggota / NIM</label><input name="identity" value="${esc(m.identity)}" required></div><div class="field"><label>No. HP</label><input name="phone" value="${esc(m.phone)}" required></div><div class="field"><label>Email</label><input name="email" type="email" value="${esc(m.email)}"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button class="btn">Simpan</button></div></form>`)}
+function saveMember(e,id){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));if(id)Object.assign(db.members.find(x=>x.id===id),f);else db.members.push({id:nextId(db.members),...f});closeModal();save()}
+function deleteMember(id){if(db.loans.some(l=>l.memberId===id&&l.status==='Dipinjam'))return alert('Anggota masih memiliki pinjaman aktif.');if(confirm('Hapus data anggota ini?')){db.members=db.members.filter(x=>x.id!==id);save()}}
+function openLoan(){let available=db.books.filter(b=>b.stock>0);if(!db.members.length||!available.length)return alert('Pastikan tersedia anggota dan stok buku sebelum membuat peminjaman.');showModal('Peminjaman Baru',`<form onsubmit="saveLoan(event)"><div class="field"><label>Anggota</label><select name="memberId" required>${db.members.map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.identity)})</option>`).join('')}</select></div><div class="field"><label>Buku</label><select name="bookId" required>${available.map(b=>`<option value="${b.id}">${esc(b.title)} — stok ${b.stock}</option>`).join('')}</select></div><div class="field"><label>Tanggal Batas Pengembalian</label><input type="date" name="due" required></div><div class="notice">Stok buku akan berkurang otomatis setelah transaksi disimpan.</div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button class="btn">Simpan Peminjaman</button></div></form>`)}
+function saveLoan(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),b=db.books.find(x=>x.id===Number(f.bookId)),m=db.members.find(x=>x.id===Number(f.memberId));if(!b||!m||b.stock<1)return alert('Stok buku tidak tersedia.');b.stock--;db.loans.push({id:nextId(db.loans),bookId:b.id,bookTitle:b.title,memberId:m.id,memberName:m.name,date:dateNow(),due:f.due,status:'Dipinjam'});closeModal();save()}
+function returnBook(id){let l=db.loans.find(x=>x.id===id);if(!l||l.status!=='Dipinjam')return;l.status='Dikembalikan';let b=db.books.find(x=>x.id===l.bookId);if(b)b.stock++;save()}
+function renderAll(){renderDashboard();renderBooks();renderMembers();renderLoans()}
+renderAll();
+</script>
+</body></html>
